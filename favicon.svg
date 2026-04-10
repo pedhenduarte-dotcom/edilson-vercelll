@@ -1,0 +1,45 @@
+# Dr. Edilson Duarte – Site Previdenciário
+
+## Como publicar no Vercel (passo a passo)
+
+### Opção 1 – Via GitHub (recomendada)
+
+1. Crie uma conta em [github.com](https://github.com) se não tiver
+2. Crie um novo repositório (botão **New** no GitHub)
+3. Faça o upload de todos os arquivos desta pasta para o repositório
+4. Acesse [vercel.com](https://vercel.com) e crie uma conta com o Google
+5. Clique em **Add New Project** → **Import Git Repository**
+6. Selecione o repositório recém-criado
+7. Vercel detectará automaticamente que é um projeto Vite/React
+8. Clique em **Deploy** — pronto, o site estará no ar em ~1 minuto
+
+### Opção 2 – Vercel CLI (para quem tem Node.js instalado)
+
+```bash
+npm install
+npm run build
+npx vercel --prod
+```
+
+### Conectar domínio próprio
+
+Após o deploy:
+1. No painel do Vercel, vá em **Settings → Domains**
+2. Adicione seu domínio (ex: `edilsonduarteadv.com.br`)
+3. Siga as instruções para apontar o DNS no Registro.br
+
+---
+
+**Estrutura do projeto:**
+```
+edilson-vercel/
+├── index.html          ← entrada da aplicação
+├── package.json        ← dependências
+├── vite.config.js      ← configuração do bundler
+├── vercel.json         ← roteamento SPA
+├── public/
+│   └── favicon.svg
+└── src/
+    ├── main.jsx        ← ponto de entrada React
+    └── App.jsx         ← todo o site (foto embutida em base64)
+```
